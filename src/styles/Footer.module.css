@@ -1,0 +1,82 @@
+.footer {
+  /* background: #3b1f25; */
+  /* color: #f3f4f6; */
+  /* padding: 40px 20px 20px 20px; */
+  /* text-align: center; */
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url("/images/footer-bg.webp") center center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* overflow: hidden; */
+  /* border-top: 1px solid rgba(229, 183, 105, 0.25); */
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.content {
+  text-align: center;
+  color: white;
+  padding: 1rem;
+}
+
+/* .divider {
+  width: 80px;
+  height: 2px;
+  margin: 0 auto 20px;
+  background: linear-gradient(90deg, transparent, #e5b769, transparent);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+} */
+
+/* .footer:hover .divider {
+  opacity: 1;
+  transform: scaleX(1);
+} */
+
+.coupleName {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  margin-bottom: 100px;
+}
+
+.thankyou {
+  font-size: 1rem;
+  color: #f3e2b8; /* ✨ warm gold-ish */
+  margin-bottom: 10px;
+}
+
+/* .date {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #f1d99a;
+  margin-bottom: 20px;
+} */
+
+.backToTop {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #e5b769;
+  background: transparent;
+  color: #e5b769;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.backToTop:hover {
+  background: #e5b769;
+  color: #5a2d35;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(229, 183, 105, 0.35);
+}

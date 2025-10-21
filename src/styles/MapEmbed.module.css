@@ -1,0 +1,99 @@
+/* src/styles/MapEmbed.module.css */
+
+.mapSection {
+  padding: 4rem 2rem;
+  background-color: #3b1f25;
+  color: #fff;
+  text-align: center;
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  /* font-weight: bold; */
+  margin-bottom: 2rem;
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: #e5e5e5;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: #5e2c35;
+  padding: 2rem;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.name {
+  font-family: "Playfair Display", serif;
+  font-size: 1.75rem;
+  /* font-weight: bold; */
+  margin-bottom: 0.25rem;
+}
+
+.time {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #ddd;
+}
+
+.address {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  color: #ccc;
+}
+
+.mapButton {
+  display: inline-block;
+  background-color: #e5b769;
+  color: #3b1f25;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.mapButton:hover {
+  background-color: #f2c87d;
+}
+
+/* Animasi fade-in dari bawah */
+.fadeInUp {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: opacity, transform;
+}
+
+.fadeInUp.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+}

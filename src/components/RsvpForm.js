@@ -1,0 +1,88 @@
+// src/components/RsvpForm.js
+import { useState } from "react";
+import toast from "react-hot-toast";
+import styles from "@/styles/RsvpForm.module.css";
+
+export default function RsvpForm() {
+  const [name, setName] = useState("");
+  const [guests, setGuests] = useState(""); // default kosong → "Jumlah Tamu"
+  const [attendance, setAttendance] = useState("Hadir");
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    // 🔒 Validasi nama (3–50 char, hanya huruf, spasi, tanda umum)
+    if (!name || name.length < 3 || name.length > 50) {
+      return toast.error("Nama harus 3–50 karakter, bro!");
+    }
+    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ\s'.-]+$/.test(name)) {
+      return toast.error("Nama hanya boleh huruf dan spasi ya, bro!");
+    }
+
+    // 🔒 Validasi jumlah tamu
+    if (attendance === "Hadir" && !guests) {
+      return toast.error("Pilih jumlah tamu dulu bro!");
+    }
+
+    const guestCount = attendance === "Tidak Hadir" ? 0 : parseInt(guests);
+
+    setLoading(true);
+    try {
+      const res = await fetch("/api/saveRsvp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, guests: guestCount, attendance }),
+      });
+
+      if (!res.ok) throw new Error("Gagal menyimpan RSVP");
+      toast.success("Konfirmasi berhasil terkirim!");
+      setName("");
+      setGuests(""); // kembali ke placeholder "Jumlah Tamu"
+      setAttendance("Hadir");
+    } catch (err) {
+      toast.error(err.message || "Terjadi kesalahan");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <section className={styles.rsvpSection} id="rsvp">
+      <h2 className={styles.title}>Konfirmasi Kehadiran</h2>
+      <form className={styles.form} onSubmit={handleSubmit}>
+        <input
+          type="text"
+          placeholder="Nama Tamu"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className={styles.input}
+        />
+
+        <select
+          value={attendance}
+          onChange={(e) => setAttendance(e.target.value)}
+          className={styles.select}
+        >
+          <option value="Hadir">Hadir</option>
+          <option value="Tidak Hadir">Tidak Hadir</option>
+        </select>
+
+        <select
+          value={guests}
+          onChange={(e) => setGuests(e.target.value)}
+          className={styles.select}
+          disabled={attendance === "Tidak Hadir"}
+        >
+          <option value="">Jumlah Tamu</option> {/* tetap pilih-able */}
+          <option value="1">1 orang</option>
+          <option value="2">2 orang</option>
+        </select>
+
+        <button type="submit" className={styles.button} disabled={loading}>
+          {loading ? "Mengirim..." : "Kirim Konfirmasi"}
+        </button>
+      </form>
+    </section>
+  );
+}

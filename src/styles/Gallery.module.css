@@ -1,0 +1,112 @@
+/* src/styles/Gallery.module.css */
+.gallerySection {
+  padding: 3.5rem 1.5rem;
+  background-color: #3b1f25;
+  color: #fff;
+  text-align: center;
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* wrapper for swiper to control width and center */
+.swiperWrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* slide container adjustments */
+.swiper {
+  padding-bottom: 1rem;
+}
+
+.slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* image wrapper: responsive aspect-ratio using padding-bottom trick
+   adjust ratio according to your images (here using 4:3 ~ 75%)
+*/
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 66.6667%; /* 2:3 ratio (height/width) -> tweak if your images are different */
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* hover effect */
+.imageWrapper:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* when using <img> fallback, keep .image style as well */
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+/* small screens: make slides a bit taller relative to width */
+/* small phones */
+@media (max-width: 480px) {
+  .imageWrapper {
+    padding-bottom: 120%;
+  } /* tall for portrait on phones */
+}
+
+/* small tablets */
+@media (min-width: 481px) and (max-width: 768px) {
+  .imageWrapper {
+    padding-bottom: 90%;
+  } /* moderate tall for tablets */
+}
+
+/* default (desktop) keep original */
+@media (min-width: 769px) {
+  .imageWrapper {
+    padding-bottom: 66.6667%;
+  } /* original 4:3-ish */
+}
+
+/* navigation arrows default styles are from Swiper,
+   but we can slightly customize them */
+.gallerySection :global(.swiper-button-prev),
+.gallerySection :global(.swiper-button-next) {
+  color: #d4af7a !important; /* warna gold elegan */
+  opacity: 0.95;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.gallerySection :global(.swiper-button-prev:hover),
+.gallerySection :global(.swiper-button-next:hover) {
+  color: #f1dcb5 !important; /* warna gold lebih terang saat hover */
+  transform: scale(1.1);
+}
+
+/* Lightbox thumbs plugin (adjust if needed) */
+.yarLThumbs {
+  --yarl-thumb-gap: 8px;
+}
+
+/* optional: accessibility focus */
+.imageWrapper:focus {
+  outline: 3px solid rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+}

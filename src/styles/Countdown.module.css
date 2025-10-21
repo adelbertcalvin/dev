@@ -1,0 +1,22 @@
+.countdown {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.unit {
+  text-align: center;
+}
+
+.number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #facc15;
+}
+
+.label {
+  font-size: 0.9rem;
+  color: #ddd;
+}

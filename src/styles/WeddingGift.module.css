@@ -1,0 +1,447 @@
+/* src/styles/WeddingGift.module.css */
+
+.section {
+  padding: 4rem 2rem;
+  background-color: #3b1f25;
+  color: #fff;
+  text-align: center;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.tabActive,
+.tabInactive {
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 999px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform: scale(1);
+}
+
+.tabActive {
+  background-color: #e5b769;
+  color: #3b1f25;
+}
+
+.tabInactive {
+  background-color: #5a2d35;
+  color: #aaa;
+}
+
+.tabActive:hover,
+.tabInactive:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.angpaoList {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+}
+
+.title {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  /* font-weight: bold; */
+  margin-bottom: 2rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  text-align: center; /* ✨ rata tengah */
+  max-width: 800px; /* ✨ batas lebar */
+  margin-left: auto; /* ✨ biar center */
+  margin-right: auto; /* ✨ biar center */
+}
+
+.accountCard {
+  background-color: #5e2c35;
+  color: #fff;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 400px;
+  padding: 3rem;
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* default: isi card kiri */
+}
+
+.accountCard:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.accountCard h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.accountCard p {
+  margin: 0.3rem 0;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.accountCard h4 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-top: 0.5rem;
+  /* margin-bottom: 1rem; */
+  letter-spacing: 1px;
+}
+
+.copyBtn {
+  background-color: #e5b769;
+  color: #3b1f25;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  align-self: flex-end; /* 🔥 tombol geser ke kanan */
+}
+
+.copyBtn:hover {
+  background-color: #facc15;
+  transform: scale(1.05);
+}
+
+.card {
+  background: #fff;
+  color: #3b1f25;
+  border-radius: 1rem;
+  padding: 1rem;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.claimed {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.name {
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.price {
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.button {
+  background-color: #e5b769;
+  color: #3b1f25;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  width: 100%;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  color: #3b1f25;
+  border-radius: 1rem;
+  max-width: 700px;
+  width: 90%;
+  padding: 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.modalImage {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.modalPrice {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.input {
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.sendBtn {
+  background-color: #5a2d35;
+  color: white;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #333;
+}
+
+.modalGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.confirmBox {
+  text-align: center;
+}
+
+.confirmText {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.confirmBtn {
+  background-color: #333;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 1px solid white;
+  cursor: pointer;
+}
+
+.purchaseBtn {
+  background-color: #e5b769;
+  color: black;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 999px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.confirmBtnPrimary {
+  background-color: #e5b769;
+  color: black;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+
+.paginationContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.paginationButton {
+  background-color: #e5b769;
+  color: #3b1f25;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.paginationButton:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+.pageNumber {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.giftGridWrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.fixedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 960px;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.fixedGrid.fade-out {
+  opacity: 0;
+}
+
+.fadeOut {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.fadeIn {
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.modalGiftName {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.modalDesc {
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  color: #555;
+}
+
+.senderTitle {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.modalRight {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .fixedGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .fixedGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .image {
+    height: 140px;
+  }
+
+  .modalGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .modalImage {
+    height: 160px !important;
+  }
+}
+
+.fadeIn {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeSlideIn 0.5s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal animasi */
+.modal {
+  opacity: 0;
+  transform: scale(0.95);
+  animation: modalIn 0.35s ease forwards;
+}
+
+@keyframes modalIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Grid item animasi (staggered) */
+.gridItem {
+  opacity: 0;
+  transform: translateY(15px);
+  animation: fadeUp 0.4s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
