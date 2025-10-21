@@ -21,27 +21,31 @@ const locations = [
   },
 ];
 
+// 🧩 Pindahkan useReveal ke luar komponen utama
+function useReveal() {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.2 }
+    );
+
+    const currentRef = ref.current;
+    if (currentRef) observer.observe(currentRef);
+
+    return () => {
+      if (currentRef) observer.unobserve(currentRef);
+    };
+  }, []);
+
+  return [ref, visible];
+}
+
 export default function MapEmbed() {
-  const useReveal = () => {
-    const ref = useRef(null);
-    const [visible, setVisible] = useState(false);
-
-    useEffect(() => {
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) setVisible(true);
-        },
-        { threshold: 0.2 }
-      );
-      if (ref.current) observer.observe(ref.current);
-      return () => {
-        if (ref.current) observer.unobserve(ref.current);
-      };
-    }, []);
-
-    return [ref, visible];
-  };
-
   return (
     <section className={styles.mapSection} id="location">
       <h2 className={styles.title}>Lokasi Acara</h2>
@@ -51,11 +55,11 @@ export default function MapEmbed() {
           return (
             <div
               ref={cardRef}
+              key={index}
               className={`${styles.card} ${styles.fadeInUp} ${
                 cardVisible ? styles.visible : ""
               }`}
-              key={index}
-              style={{ transitionDelay: `${index * 0.15}s` }} // ✨ staggered animasi
+              style={{ transitionDelay: `${index * 0.15}s` }}
             >
               <h3 className={styles.name}>{loc.title}</h3>
               <h3 className={styles.subtitle}>{loc.subtitle}</h3>

@@ -190,8 +190,9 @@ export default function WishesForm() {
               </strong>
             </p>
             <p className={styles.wishMessage}>
-              <em>"{wish.message}"</em>
+              <em>&quot;{wish.message}&quot;</em>
             </p>
+
             <p className={styles.wishTime}>
               {wish.timestamp?.toDate?.().toLocaleString("id-ID", {
                 dateStyle: "medium",
