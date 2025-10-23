@@ -1,6 +1,6 @@
 // src/pages/admin/login.js
-import { useState } from "react";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { useState , useEffect} from "react";
+import { signInWithEmailAndPassword , onAuthStateChanged} from "firebase/auth";
 import { useRouter } from "next/router";
 import { auth } from "@/lib/firebaseConfig"; // <--- import auth dari lib
 
@@ -8,14 +8,30 @@ export default function AdminLogin() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  // Redirect if already logged in (session exists)
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        // user already signed in -> go to dashboard
+        router.replace("/admin/dashboard");
+      }
+    });
+    return () => unsubscribe();
+  }, [router]);
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setLoading(true);
     try {
       await signInWithEmailAndPassword(auth, email, password);
+      // onAuthStateChanged will handle redirect; optionally force it:
       router.push("/admin/dashboard");
     } catch (err) {
       alert("Email atau password salah!");
+    } finally {
+      setLoading(false);
     }
   };
 

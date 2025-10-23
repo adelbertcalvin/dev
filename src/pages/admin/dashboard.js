@@ -3,13 +3,30 @@ import { db } from "@/lib/firebaseConfig";
 import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
 import { useRouter } from "next/router";
 import styles from "./AdminDashboard.module.css";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { auth } from "@/lib/firebaseConfig";
 
 export default function AdminDashboard() {
   const router = useRouter();
   const [rsvps, setRsvps] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const [user, setUser] = useState(null);
+  const [authChecking, setAuthChecking] = useState(true);
+
   useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (u) => {
+      setUser(u);
+      setAuthChecking(false);
+      if (!u) {
+        router.replace("/admin/login");
+      }
+    });
+    return () => unsubscribe();
+  }, [router]);
+
+  useEffect(() => {
+    if (!user) return;
     const fetchRsvps = async () => {
       try {
         const snapshot = await getDocs(collection(db, "rsvp"));
@@ -25,7 +42,7 @@ export default function AdminDashboard() {
       }
     };
     fetchRsvps();
-  }, []);
+  }, [user]);
 
   const handleDelete = async (id) => {
     if (!confirm("Yakin mau hapus data ini?")) return;
@@ -34,6 +51,16 @@ export default function AdminDashboard() {
       setRsvps((prev) => prev.filter((r) => r.id !== id));
     } catch (err) {
       console.error("Gagal hapus data:", err);
+    }
+  };
+
+  // logout handler
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.replace("/admin/login");
+    } catch (err) {
+      console.error("Logout gagal:", err);
     }
   };
 
@@ -71,7 +98,7 @@ export default function AdminDashboard() {
               Daftar Tamu
             </li>
             <li onClick={() => router.push("/")}>Lihat Undangan</li>
-            <li onClick={() => router.push("/admin/login")}>Logout</li>
+            <li onClick={handleLogout}>Logout</li>
           </ul>
         </nav>
       </aside>
