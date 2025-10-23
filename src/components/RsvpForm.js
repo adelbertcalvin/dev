@@ -2,17 +2,17 @@
 import { useState } from "react";
 import toast from "react-hot-toast";
 import styles from "@/styles/RsvpForm.module.css";
+import { saveRsvp } from "@/service/rsvp";
 
 export default function RsvpForm() {
   const [name, setName] = useState("");
-  const [guests, setGuests] = useState(""); // default kosong → "Jumlah Tamu"
+  const [guests, setGuests] = useState("");
   const [attendance, setAttendance] = useState("Hadir");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // 🔒 Validasi nama (3–50 char, hanya huruf, spasi, tanda umum)
     if (!name || name.length < 3 || name.length > 50) {
       return toast.error("Nama harus 3–50 karakter, bro!");
     }
@@ -20,7 +20,6 @@ export default function RsvpForm() {
       return toast.error("Nama hanya boleh huruf dan spasi ya, bro!");
     }
 
-    // 🔒 Validasi jumlah tamu
     if (attendance === "Hadir" && !guests) {
       return toast.error("Pilih jumlah tamu dulu bro!");
     }
@@ -29,16 +28,11 @@ export default function RsvpForm() {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/saveRsvp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, guests: guestCount, attendance }),
-      });
-
+      const res = await saveRsvp(name, guestCount, attendance);
       if (!res.ok) throw new Error("Gagal menyimpan RSVP");
       toast.success("Konfirmasi berhasil terkirim!");
       setName("");
-      setGuests(""); // kembali ke placeholder "Jumlah Tamu"
+      setGuests(""); 
       setAttendance("Hadir");
     } catch (err) {
       toast.error(err.message || "Terjadi kesalahan");
