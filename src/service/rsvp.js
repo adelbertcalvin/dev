@@ -1,13 +1,10 @@
-// src/app/api/saveRsvp/route.js
+// src/service/saveRsvp/route.js
 import { db } from "@/lib/firebaseConfig";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 
-export async function POST(req) {
+export async function saveRsvp(name, guestCount, attendance) {
   try {
-    const body = await req.json();
-    const { name, guests, attendance } = body;
-
-    if (!name || typeof guests === "undefined" || !attendance) {
+    if (!name || typeof guestCount === "undefined" || !attendance) {
       return new Response(JSON.stringify({ error: "Data tidak lengkap" }), {
         status: 400,
       });
@@ -15,7 +12,7 @@ export async function POST(req) {
 
     await addDoc(collection(db, "rsvp"), {
       name,
-      guests,
+      guestCount,
       attendance,
       createdAt: serverTimestamp(),
     });
