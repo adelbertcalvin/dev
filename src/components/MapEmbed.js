@@ -1,4 +1,5 @@
 // src/components/MapEmbed.js
+"use client";
 import styles from "@/styles/MapEmbed.module.css";
 import { useRef, useEffect, useState } from "react";
 
@@ -16,42 +17,50 @@ const locations = [
     subtitle: "Bintang Jaya Hall",
     time: "Pukul 13.00 - Selesai",
     address:
-      "Jl. Medan - Pemantang Siantar, Kec. Lubuk Pakam, Kabupaten Deli Serdang, Sumatera Utara",
+      "Jl. Medan - Pematang Siantar, Kec. Lubuk Pakam, Kabupaten Deli Serdang, Sumatera Utara",
     mapsUrl: "https://maps.app.goo.gl/CWvVuzFNX8pg8TLc7",
   },
 ];
 
-// 🧩 Pindahkan useReveal ke luar komponen utama
-function useReveal() {
+// ✅ custom hook (diluar komponen utama)
+function useRevealOnce(threshold = 0.2) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const currentRef = ref.current;
+    if (!currentRef) return;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(currentRef);
+        }
       },
-      { threshold: 0.2 }
+      { threshold }
     );
 
-    const currentRef = ref.current;
-    if (currentRef) observer.observe(currentRef);
+    observer.observe(currentRef);
 
     return () => {
       if (currentRef) observer.unobserve(currentRef);
     };
-  }, []);
+  }, [threshold]);
 
   return [ref, visible];
 }
 
 export default function MapEmbed() {
+  // 🔧 bikin refs dan visibility untuk semua lokasi di sini (bukan di dalam map)
+  const revealHooks = locations.map(() => useRevealOnce());
+
   return (
     <section className={styles.mapSection} id="location">
       <h2 className={styles.title}>Lokasi Acara</h2>
       <div className={styles.container}>
         {locations.map((loc, index) => {
-          const [cardRef, cardVisible] = useReveal();
+          const [cardRef, cardVisible] = revealHooks[index];
           return (
             <div
               ref={cardRef}
