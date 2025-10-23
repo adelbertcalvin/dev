@@ -29,7 +29,7 @@ export default function RsvpForm() {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/saveRsvp", {
+      const res = await fetch("/api/saveRsvp/route.js", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, guests: guestCount, attendance }),
