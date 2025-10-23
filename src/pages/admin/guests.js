@@ -16,6 +16,7 @@ export default function AdminGuests() {
   const [guests, setGuests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [name, setName] = useState("");
+  const [whatsapp, setWhatsapp] = useState("");
   const [search, setSearch] = useState("");
 
   // Ambil data tamu
@@ -45,21 +46,37 @@ export default function AdminGuests() {
       .trim()
       .replace(/\s+/g, "-");
 
+  const normalizePhoneForWa = (phone) => {
+    if (!phone) return "";
+    let num = phone.replace(/\D/g, "");
+    if (num.startsWith("0")) {
+      num = "62" + num.slice(1);
+    } else if (num.startsWith("8")) {
+      num = "62" + num;
+    } else if (num.startsWith("+")) {
+      num = num.slice(1);
+    }
+    return num;
+  };
+
   // Tambah tamu
   const handleAddGuest = async (e) => {
     e.preventDefault();
     if (!name) return alert("Isi nama tamu dulu!");
 
     const slug = generateSlug(name);
+    const waNormalized = normalizePhoneForWa(whatsapp);
 
     try {
       const docRef = await addDoc(collection(db, "guests"), {
         name,
         slug,
+        whatsapp: waNormalized || "",
         invitedAt: serverTimestamp(),
       });
-      setGuests((prev) => [...prev, { id: docRef.id, name, slug }]);
+      setGuests((prev) => [...prev, { id: docRef.id, name, slug, whatsapp: waNormalized || "" }]);
       setName("");
+      setWhatsapp("");
     } catch (err) {
       console.error("Gagal tambah tamu:", err);
     }
@@ -81,6 +98,18 @@ export default function AdminGuests() {
     const url = `${window.location.origin}/?to=${slug}`;
     navigator.clipboard.writeText(url);
     alert("Link berhasil disalin: " + url);
+  };
+
+  const handleSendWhatsApp = (guest) => {
+    const number = guest.whatsapp || "";
+    if (!number) return alert("Nomor WhatsApp belum disetel untuk tamu ini.");
+    const waNum = normalizePhoneForWa(number);
+    const inviteUrl = `${window.location.origin}/?to=${guest.slug}`;
+
+    // Sesuaikan teks di bawah sesuai kebutuhan
+    const text = `Halo ${guest.name},\nKami mengundangmu ke pernikahan Jennyfer & Calvin. Silakan buka undanganmu di ${inviteUrl}\nTerima kasih, sampai jumpa!`;
+    const encoded = encodeURIComponent(text);
+    window.open(`https://wa.me/${waNum}?text=${encoded}`, "_blank");
   };
 
   return (
@@ -116,6 +145,12 @@ export default function AdminGuests() {
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
+          <input
+            type="text"
+            placeholder="WhatsApp (contoh: 0812xxxx atau +62812xxxx)"
+            value={whatsapp}
+            onChange={(e) => setWhatsapp(e.target.value)}
+          />
           <button type="submit">Tambah</button>
         </form>
 
@@ -142,6 +177,7 @@ export default function AdminGuests() {
                   <th>Nama</th>
                   <th>Slug</th>
                   <th>Link</th>
+                  <th>WhatsApp</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
@@ -198,7 +234,15 @@ export default function AdminGuests() {
                             Copy Link
                           </button>
                         </td>
+                        <td>{guest.whatsapp || "-"}</td>
                         <td>
+                          <button
+                            onClick={() => handleSendWhatsApp(guest)}
+                            className={styles.whatsBtn}
+                            disabled={!guest.whatsapp}
+                          >
+                            Kirim WA
+                          </button>{" "}
                           <button
                             onClick={() => handleDelete(guest.id)}
                             className={styles.deleteBtn}
