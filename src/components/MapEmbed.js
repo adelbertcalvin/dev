@@ -22,7 +22,7 @@ const locations = [
   },
 ];
 
-// ✅ custom hook (diluar komponen utama)
+// 🔹 Custom hook tetap sama
 function useRevealOnce(threshold = 0.2) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -51,40 +51,43 @@ function useRevealOnce(threshold = 0.2) {
   return [ref, visible];
 }
 
-export default function MapEmbed() {
-  // 🔧 bikin refs dan visibility untuk semua lokasi di sini (bukan di dalam map)
-  const revealHooks = locations.map(() => useRevealOnce());
+// 🔹 Komponen kecil untuk tiap card
+function MapCard({ loc, delay }) {
+  const [ref, visible] = useRevealOnce();
 
+  return (
+    <div
+      ref={ref}
+      className={`${styles.card} ${styles.fadeInUp} ${
+        visible ? styles.visible : ""
+      }`}
+      style={{ transitionDelay: `${delay}s` }}
+    >
+      <h3 className={styles.name}>{loc.title}</h3>
+      <h3 className={styles.subtitle}>{loc.subtitle}</h3>
+      <p className={styles.time}>{loc.time}</p>
+      <p className={styles.address}>{loc.address}</p>
+      <a
+        href={loc.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={styles.mapButton}
+      >
+        Lihat di Maps
+      </a>
+    </div>
+  );
+}
+
+// 🔹 Komponen utama
+export default function MapEmbed() {
   return (
     <section className={styles.mapSection} id="location">
       <h2 className={styles.title}>Lokasi Acara</h2>
       <div className={styles.container}>
-        {locations.map((loc, index) => {
-          const [cardRef, cardVisible] = revealHooks[index];
-          return (
-            <div
-              ref={cardRef}
-              key={index}
-              className={`${styles.card} ${styles.fadeInUp} ${
-                cardVisible ? styles.visible : ""
-              }`}
-              style={{ transitionDelay: `${index * 0.15}s` }}
-            >
-              <h3 className={styles.name}>{loc.title}</h3>
-              <h3 className={styles.subtitle}>{loc.subtitle}</h3>
-              <p className={styles.time}>{loc.time}</p>
-              <p className={styles.address}>{loc.address}</p>
-              <a
-                href={loc.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.mapButton}
-              >
-                Lihat di Maps
-              </a>
-            </div>
-          );
-        })}
+        {locations.map((loc, index) => (
+          <MapCard key={index} loc={loc} delay={index * 0.15} />
+        ))}
       </div>
     </section>
   );
