@@ -12,7 +12,7 @@ export async function saveRsvp(name, guestCount, attendance) {
 
     await addDoc(collection(db, "rsvp"), {
       name,
-      guestCount,
+      guests: guestCount,
       attendance,
       createdAt: serverTimestamp(),
     });
