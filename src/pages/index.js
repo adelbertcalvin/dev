@@ -12,6 +12,9 @@ import RsvpForm from "@/components/RsvpForm";
 import WeddingGift from "@/components/WeddingGift";
 import WishesForm from "@/components/WishesForm";
 import Footer from "@/components/Footer";
+import BibleVerse from "@/components/BibleVerse";
+import BibleVerse2 from "@/components/BibleVerse2";
+import FooterSmall from "@/components/FooterSmall";
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,7 +22,7 @@ export default function Home() {
   const handleOpenInvitation = () => {
     setIsOpen(true);
 
-    // Auto-play musik 🎶
+    // Auto-play musik
     const audio = document.getElementById("bgm");
     if (audio) {
       audio.play().catch((err) => {
@@ -31,11 +34,11 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>Jennyfer & Calvin | Undangan Pernikahan</title>
+        <title>Calvin & Jennyfer | Undangan Pernikahan</title>
       </Head>
 
       {/* Background music */}
-      <audio id="bgm" loop preload="auto" src="/music.mp3" />
+      <audio id="bgm" loop preload="auto" src="/isy-wedding-version.mp3" />
 
       <div style={{ position: "relative", overflow: "hidden" }}>
         {/* Cover standby di atas Hero */}
@@ -47,15 +50,20 @@ export default function Home() {
 
         {/* Hero langsung ada di belakang */}
         <main>
-          <Hero />
-          <MusicPlayer />
-          <Profile />
-          <SwiperGallery />
-          <MapEmbed />
-          <RsvpForm />
-          <WeddingGift />
-          <WishesForm />
-          <Footer />
+          <div id="main-content">
+            <Hero />
+            <BibleVerse />
+            <MusicPlayer />
+            <Profile />
+            <SwiperGallery />
+            <MapEmbed />
+            <RsvpForm />
+            <WeddingGift />
+            <WishesForm />
+            <BibleVerse2 />
+            <Footer />
+            <FooterSmall />
+          </div>
         </main>
       </div>
     </>
