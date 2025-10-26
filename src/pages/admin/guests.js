@@ -74,7 +74,10 @@ export default function AdminGuests() {
         whatsapp: waNormalized || "",
         invitedAt: serverTimestamp(),
       });
-      setGuests((prev) => [...prev, { id: docRef.id, name, slug, whatsapp: waNormalized || "" }]);
+      setGuests((prev) => [
+        ...prev,
+        { id: docRef.id, name, slug, whatsapp: waNormalized || "" },
+      ]);
       setName("");
       setWhatsapp("");
     } catch (err) {
@@ -107,7 +110,22 @@ export default function AdminGuests() {
     const inviteUrl = `${window.location.origin}/?to=${guest.slug}`;
 
     // Sesuaikan teks di bawah sesuai kebutuhan
-    const text = `Halo ${guest.name},\nKami mengundangmu ke pernikahan Jennyfer & Calvin. Silakan buka undanganmu di ${inviteUrl}\nTerima kasih, sampai jumpa!`;
+    const text = `Kepada Ysh. ${guest.name},\n
+    
+    Salam Sejahtera Bagi Kita Semua.\n
+    
+    Tuhan membuat segala sesuatu indah pada waktunya dan mempersatukan kami dalam suatu ikatan pernikahan kudus, 
+    semoga Tuhan memberkati dalam mengiringi pernikahan kami. Tanpa mengurangi rasa hormat, 
+    perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara kami.
+    Silakan buka undanganmu di ${inviteUrl}\n
+    
+    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan 
+    memberikan doa restu pada acara pernikahan kami.\n
+
+    Mohon maaf perihal undangan hanya di bagikan melalui pesan ini.\n
+
+    Terima kasih banyak atas perhatiannya.`;
+
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNum}?text=${encoded}`, "_blank");
   };
