@@ -110,21 +110,21 @@ export default function AdminGuests() {
     const inviteUrl = `${window.location.origin}/?to=${guest.slug}`;
 
     // Sesuaikan teks di bawah sesuai kebutuhan
-    const text = `Kepada Ysh. ${guest.name},\n
-    
-    Salam Sejahtera Bagi Kita Semua.\n
-    
-    Tuhan membuat segala sesuatu indah pada waktunya dan mempersatukan kami dalam suatu ikatan pernikahan kudus, 
-    semoga Tuhan memberkati dalam mengiringi pernikahan kami. Tanpa mengurangi rasa hormat, 
-    perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara kami.
-    Silakan buka undanganmu di ${inviteUrl}\n
-    
-    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan 
-    memberikan doa restu pada acara pernikahan kami.\n
+    const text = `Kepada Ysh.
+${guest.name}
 
-    Mohon maaf perihal undangan hanya di bagikan melalui pesan ini.\n
+Salam Sejahtera Bagi Kita Semua. Tuhan membuat segala sesuatu indah pada waktunya dan mempersatukan kami dalam suatu ikatan pernikahan kudus, semoga Tuhan memberkati dalam mengiringi pernikahan kami.
 
-    Terima kasih banyak atas perhatiannya.`;
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara kami.
+
+Berikut link undangan kami
+${inviteUrl}
+
+Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu pada acara pernikahan kami.
+
+Mohon maaf perihal undangan hanya di bagikan melalui pesan ini.
+
+Terima kasih banyak atas perhatiannya.`;
 
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNum}?text=${encoded}`, "_blank");
