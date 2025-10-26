@@ -40,6 +40,23 @@ export default function Cover({ onOpen, isOpen }) {
     fetchGuest();
   }, [router.isReady, router.query.to]);
 
+  useEffect(() => {
+    // 🔒 Kunci scroll & interaksi di seluruh halaman kecuali cover
+    const mainContent = document.querySelector("#main-content"); // bagian isi undangan lo
+    if (!isOpen) {
+      document.body.style.overflow = "hidden";
+      if (mainContent) mainContent.style.pointerEvents = "none";
+    } else {
+      document.body.style.overflow = "auto";
+      if (mainContent) mainContent.style.pointerEvents = "auto";
+    }
+
+    return () => {
+      document.body.style.overflow = "auto";
+      if (mainContent) mainContent.style.pointerEvents = "auto";
+    };
+  }, [isOpen]);
+
   return (
     <motion.div
       className={styles.cover}

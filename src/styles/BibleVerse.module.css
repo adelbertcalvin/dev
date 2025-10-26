@@ -1,0 +1,47 @@
+/* src/styles/BibleVerse.module.css */
+.verseSection {
+  padding: 4rem 1.5rem;
+  background-color: #3b1f25; /* merah maroon biar nyatu sama tema */
+  text-align: center;
+  color: #fff;
+}
+
+.verseCard {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.text {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  line-height: 1.8;
+  color: #f8e9d2; /* gold lembut */
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+
+.reference {
+  display: block;
+  font-family: "Poppins", sans-serif;
+  color: #d4af7a; /* gold klasik */
+  font-weight: 600;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* responsive */
+@media (max-width: 600px) {
+  .verseCard {
+    padding: 1.5rem;
+  }
+
+  .text {
+    font-size: 1.2rem;
+  }
+}
