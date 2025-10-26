@@ -109,6 +109,7 @@ export default function WishesForm() {
   return (
     <section className={styles.section}>
       <h2 className={styles.title}>Ucapan & Doa</h2>
+      <p className={styles.subtitle}>Kirimkan ucapan dan doa untuk kami</p>
 
       <div className={styles.form}>
         <input

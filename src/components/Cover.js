@@ -25,7 +25,7 @@ export default function Cover({ onOpen, isOpen }) {
         if (!snap.empty) {
           setGuestName(snap.docs[0].data().name);
         } else {
-          // fallback kalau slug gak ditemukan
+          //fallback kalau slug gak ditemukan
           const formatted = router.query.to
             .toString()
             .replace(/-/g, " ")
@@ -33,7 +33,7 @@ export default function Cover({ onOpen, isOpen }) {
           setGuestName(formatted);
         }
       } catch (err) {
-        console.error("🔥 Gagal ambil nama tamu:", err);
+        console.error("Gagal ambil nama tamu:", err);
       }
     };
 
@@ -41,7 +41,7 @@ export default function Cover({ onOpen, isOpen }) {
   }, [router.isReady, router.query.to]);
 
   useEffect(() => {
-    // 🔒 Kunci scroll & interaksi di seluruh halaman kecuali cover
+    //Kunci scroll & interaksi di seluruh halaman kecuali cover
     const mainContent = document.querySelector("#main-content"); // bagian isi undangan lo
     if (!isOpen) {
       document.body.style.overflow = "hidden";
@@ -68,7 +68,7 @@ export default function Cover({ onOpen, isOpen }) {
       <div className={styles.overlay}></div>
       <div className={styles.content}>
         <p className={styles.intro}>The Wedding of</p>
-        <h1 className={styles.names}>Jennyfer & Calvin</h1>
+        <h1 className={styles.names}>Calvin & Jennyfer</h1>
         <p className={styles.date}>11 November 2025</p>
         <p className={styles.invitation}>
           Kepada Yth.

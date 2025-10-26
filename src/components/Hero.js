@@ -6,12 +6,12 @@ import { FaRegCalendarAlt } from "react-icons/fa";
 export default function Hero() {
   // 🔹 Universal Save Date (Google Calendar link)
   const handleSaveDate = () => {
-    const title = "Pernikahan Jennyfer & Calvin";
+    const title = "Pernikahan Calvin & Jennyfer";
     // 09:00–18:00 WIB (UTC+7) -> 02:00–11:00 UTC
     const startDate = "20251111T020000Z";
     const endDate = "20251111T110000Z";
     const details =
-      "Pernikahan Jennyfer & Calvin\n\nGoogle Maps: https://maps.app.goo.gl/M2GNze9sKTREQot48";
+      "Pernikahan Calvin & Jennyfer\n\nGoogle Maps: https://maps.app.goo.gl/M2GNze9sKTREQot48";
     const location =
       "Jl. Medan - Pematang Siantar No.111, Tj. Garbus Satu, Kec. Lubuk Pakam, Kabupaten Deli Serdang, Sumatera Utara 20551";
 
@@ -28,10 +28,10 @@ export default function Hero() {
     <section className={styles.hero}>
       <div className={styles.overlay}>
         <div className={styles.content}>
-          <h1 className={styles.title}>Jenny & Calvin</h1>
+          <h1 className={styles.title}>Calvin & Jennyfer</h1>
           <p className={styles.subtitle}>Akan melangsungkan pernikahan pada:</p>
 
-          {/* ✅ Tanggal fix */}
+          {/*Tanggal fix */}
           <p className={styles.date}>Selasa, 11 November 2025</p>
 
           {/* Countdown */}

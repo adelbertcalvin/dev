@@ -12,7 +12,8 @@ import {
 } from "firebase/firestore";
 
 const WHATSAPP_NUMBER = "6285270980450";
-const ALAMAT_TUJUAN = "Jl. Sisingamangaraja No. 45, Lubuk Pakam";
+const ALAMAT_TUJUAN =
+  "Jl. Kelud Blok E2 No.12, RT.004/RW.007, Karang Tim., Kec. Karang Tengah, Kota Tangerang, Banten 15157";
 
 export default function WeddingGift() {
   const [gifts, setGifts] = useState([]);
@@ -39,7 +40,7 @@ export default function WeddingGift() {
     fetchGifts();
   }, []);
 
-  // 🔹 FIXED: scroll hanya kalau user sudah interaksi (hasVisitedGift = true)
+  // FIXED: scroll hanya kalau user sudah interaksi (hasVisitedGift = true)
   useEffect(() => {
     if (hasVisitedGift) {
       const el = document.getElementById("gift");
@@ -59,7 +60,7 @@ export default function WeddingGift() {
   };
 
   const handlePageChange = (newPage) => {
-    setHasVisitedGift(true); // 🔹 tandai kalau user sudah ganti halaman
+    setHasVisitedGift(true); // tandai kalau user sudah ganti halaman
     setIsFading(true);
     setTimeout(() => {
       setCurrentPage(newPage);
@@ -109,7 +110,7 @@ export default function WeddingGift() {
         donorWhatsApp: senderWhatsApp,
       });
 
-      // 🔹 Update state lokal juga supaya langsung tampil tanpa refresh
+      // Update state lokal juga supaya langsung tampil tanpa refresh
       setGifts((prev) =>
         prev.map((g) =>
           g.id === selectedGift.id
@@ -165,22 +166,17 @@ export default function WeddingGift() {
           className={`${styles.subtitle} ${styles.fadeIn}`}
           id="captionangpao"
         >
-          Bapak/Ibu/Saudara/i sekalian dapat memberikan hadiah digital kepada
-          kami melalui nomor rekening dibawah. Bagi yang telah memberikan hadiah
-          kepada kami, kami mengucapkan banyak terimakasih. Semoga hadiah dari
-          Bapak/Ibu/Saudara/i dapat bermanfaat bagi kami dalam mengarungi
-          bahtera rumah tangga.
+          Bagi yang ingin memberikan tanda kasih berupa digital, dapat
+          mengirimkan melalui fitur di bawah ini:
         </h2>
       )}
 
       {activeTab === "gift" && (
         <h2 className={`${styles.subtitle} ${styles.fadeIn}`} id="captiongift">
-          Bingung mau kasih kado apa? Berikut wishlist barang yang kami
-          butuhkan. Kamu bisa pilih hadiah yang tersedia dan tekan tombol
-          Berikan Hadiah. Setelah itu akan muncul pop up form yang berisi link
-          pembelian dan deskripsi barang. Isi form data pengirim dan kamu akan
-          diarahkan ke WhatsApp untuk konfirmasi pembelian dan pengiriman
-          hadiah. Biaya pengiriman akan dibebankan kepada tamu.
+          Bagi yang ingin memberikan tanda kasih berupa fisik, dapat mengirimkan
+          melalui fitur di bawah ini atau ke alamat ini: <br />
+          Jl. Kelud Blok E2 No.12, RT.004/RW.007, Karang Tim., Kec. Karang
+          Tengah, Kota Tangerang, Banten 15157
         </h2>
       )}
 
@@ -213,6 +209,12 @@ export default function WeddingGift() {
               </button>
             </div>
           ))}
+          <div>
+            <p className={`${styles.subtitle} ${styles.fadeIn}`}>
+              *Pastikan nama dan nomor rekening sudah sesuai dengan nama
+              mempelai ketika melakukan proses transfer.
+            </p>
+          </div>
         </div>
       )}
 
@@ -346,7 +348,7 @@ export default function WeddingGift() {
             </button>
             <div className={styles.confirmBox}>
               <p className={styles.confirmText}>
-                🎁 Hadiah <strong>{selectedGift.name}</strong> akan dikirim oleh{" "}
+                Hadiah <strong>{selectedGift.name}</strong> akan dikirim oleh{" "}
                 <strong>{senderName}</strong>.
               </p>
               <div className={styles.confirmActions}>

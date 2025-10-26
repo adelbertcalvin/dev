@@ -10,7 +10,7 @@ export default function Footer() {
             Bapak/lbu/Saudara/i melalui undangan digital ini, serta dapat
             memberikan doa restu kepada kami.
           </p>
-          <h2 className={styles.coupleName}>Jennyfer & Calvin</h2>
+          <h2 className={styles.coupleName}>Calvin & Jennyfer</h2>
           <button
             className={styles.backToTop}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

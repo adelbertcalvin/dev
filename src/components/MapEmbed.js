@@ -9,7 +9,7 @@ const locations = [
     subtitle: "Gereja Katolik Paroki Gembala Yang Baik",
     time: "Pukul 09.00 - Selesai",
     address:
-      "Jl. Medan - Pematang Siantar, Kec. Lubuk Pakam, Kabupaten Deli Serdang, Sumatera Utara",
+      "Jl. Pematang Siantar, No. 111, Kec. Lubuk Pakam, Kabupaten Deli Serdang, Sumatera Utara",
     mapsUrl: "https://maps.app.goo.gl/EZGx52GU2cuW4zKF7",
   },
   {
@@ -22,7 +22,7 @@ const locations = [
   },
 ];
 
-// 🔹 Custom hook tetap sama
+// Custom hook tetap sama
 function useRevealOnce(threshold = 0.2) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
@@ -51,7 +51,7 @@ function useRevealOnce(threshold = 0.2) {
   return [ref, visible];
 }
 
-// 🔹 Komponen kecil untuk tiap card
+// Komponen kecil untuk tiap card
 function MapCard({ loc, delay }) {
   const [ref, visible] = useRevealOnce();
 
@@ -79,7 +79,7 @@ function MapCard({ loc, delay }) {
   );
 }
 
-// 🔹 Komponen utama
+// Komponen utama
 export default function MapEmbed() {
   return (
     <section className={styles.mapSection} id="location">

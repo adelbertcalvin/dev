@@ -32,7 +32,7 @@ export default function RsvpForm() {
       if (!res.ok) throw new Error("Gagal menyimpan RSVP");
       toast.success("Konfirmasi berhasil terkirim!");
       setName("");
-      setGuests(""); 
+      setGuests("");
       setAttendance("Hadir");
     } catch (err) {
       toast.error(err.message || "Terjadi kesalahan");
@@ -44,6 +44,12 @@ export default function RsvpForm() {
   return (
     <section className={styles.rsvpSection} id="rsvp">
       <h2 className={styles.title}>Konfirmasi Kehadiran</h2>
+      <p className={styles.subtitle}>
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila
+        Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
+        kedua mempelai. Atas kehadiran serta doa restu, kami ucapkan terima
+        kasih.
+      </p>
       <form className={styles.form} onSubmit={handleSubmit}>
         <input
           type="text"
