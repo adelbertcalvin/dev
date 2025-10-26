@@ -6,8 +6,8 @@ export default function Footer() {
       <div className={styles.overlay}>
         <div className={styles.content}>
           <p className={styles.thankyou}>
-            Tanpa mengurangi rasa hormat, Izinkan kami mengharapkan kehadiran
-            Bapak/lbu/Saudara/i melalui undangan digital ini, serta dapat
+            Tanpa mengurangi rasa hormat, izinkan kami mengharapkan kehadiran
+            Bapak/Ibu/Saudara/i melalui undangan digital ini, serta dapat
             memberikan doa restu kepada kami.
           </p>
           <h2 className={styles.coupleName}>Calvin & Jennyfer</h2>

@@ -95,4 +95,17 @@
     max-width: 400px; /* batas maksimal */
     margin: 0 auto; /* center align */
   }
+
+  .sectionTitle {
+    font-size: 1.5rem; /* ukuran lebih kecil di mobile */
+    margin-top: 0.75rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 480px) {
+  .sectionTitle {
+    font-size: 1.25rem; /* lebih kecil lagi untuk hp sangat kecil */
+    margin-top: 0.5rem;
+  }
 }

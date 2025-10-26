@@ -173,8 +173,9 @@ export default function WeddingGift() {
 
       {activeTab === "gift" && (
         <h2 className={`${styles.subtitle} ${styles.fadeIn}`} id="captiongift">
-          Bagi yang ingin memberikan tanda kasih berupa fisik, dapat mengirimkan
-          melalui fitur di bawah ini atau ke alamat ini: <br />
+          Bagi yang ingin memberikan tanda kasih berupa fisik, tapi bingung
+          ingin memberikan apa? Kami memiliki beberapa kebutuhan yang dapat
+          dikirimkan melalui fitur di bawah ini atau ke alamat ini: <br />
           Jl. Kelud Blok E2 No.12, RT.004/RW.007, Karang Tim., Kec. Karang
           Tengah, Kota Tangerang, Banten 15157
         </h2>
