@@ -11,12 +11,12 @@ export default function Footer() {
             memberikan doa restu kepada kami.
           </p>
           <h2 className={styles.coupleName}>Calvin & Jennyfer</h2>
-          <button
+          {/* <button
             className={styles.backToTop}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
             ↑ Kembali ke Atas
-          </button>
+          </button> */}
         </div>
       </div>
     </footer>
