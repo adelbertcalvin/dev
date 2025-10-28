@@ -37,7 +37,7 @@ export default function WishesForm() {
 
   const handleSubmit = async () => {
     if (!name || name.length < 3 || name.length > 50) {
-      toast.error("Nama harus 3–50 karakter, bro!");
+      toast.error("Nama harus 3–50 huruf.");
       return;
     }
 
@@ -51,12 +51,12 @@ export default function WishesForm() {
     }
 
     if (from.length > 70) {
-      toast.error("Bagian 'Dari' maksimal 70 karakter ya!");
+      toast.error("Bagian 'Dari' maksimal 70 huruf.");
       return;
     }
 
     if (!message || message.length < 5 || message.length > 300) {
-      toast.error("Pesan harus 5–300 karakter, bro!");
+      toast.error("Pesan harus 5–300 huruf.");
       return;
     }
 
@@ -73,7 +73,7 @@ export default function WishesForm() {
       setFrom("");
       setMessage("");
       setCurrentPage(1);
-      toast.success("Ucapan kamu sudah terkirim, makasih bro!");
+      toast.success("Ucapan kamu sudah terkirim, terima kasih ya.");
 
       const q = query(collection(db, "wishes"), orderBy("timestamp", "desc"));
       const snapshot = await getDocs(q);
@@ -86,7 +86,7 @@ export default function WishesForm() {
       }, 300);
     } catch (err) {
       console.error("Gagal mengirim ucapan:", err);
-      toast.error("Gagal mengirim ucapan, coba lagi ya bro!");
+      toast.error("Gagal mengirim ucapan, coba lagi.");
     } finally {
       setLoading(false);
     }

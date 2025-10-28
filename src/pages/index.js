@@ -15,6 +15,7 @@ import Footer from "@/components/Footer";
 import BibleVerse from "@/components/BibleVerse";
 import BibleVerse2 from "@/components/BibleVerse2";
 import FooterSmall from "@/components/FooterSmall";
+import KisahCinta from "@/components/KisahCinta";
 
 export default function Home() {
   const [isOpen, setIsOpen] = useState(false);
@@ -55,6 +56,7 @@ export default function Home() {
             <BibleVerse />
             <MusicPlayer />
             <Profile />
+            <KisahCinta />
             <SwiperGallery />
             <MapEmbed />
             <RsvpForm />

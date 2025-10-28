@@ -49,8 +49,9 @@ export default function Profile() {
         <h2 className={styles.sectionTitle}>Mempelai Pria dan Wanita</h2>
         <p className={styles.sectionDesc}>
           Kami adalah sepasang manusia yang sedang berbahagia. Kami mengundang
-          Bapak/Ibu/Saudara sekalian untuk menghadiri hari bahagia kami. Ini
-          adalah kami:
+          Bapak/Ibu/Saudara/i sekalian untuk menghadiri hari bahagia kami.
+          <br />
+          Ini adalah kami:
         </p>
       </div>
 

@@ -9,7 +9,7 @@ export default function FooterSmall() {
 
   return (
     <footer className={styles.footer}>
-      <p className={styles.text}>Powered by</p>
+      <p className={styles.text}>Powered by @tuhor.undangan</p>
       <div className={styles.logoWrapper}>
         <Image
           src="/images/logo/tuhor-undangan-logo.png"

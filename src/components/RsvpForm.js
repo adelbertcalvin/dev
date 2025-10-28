@@ -14,14 +14,14 @@ export default function RsvpForm() {
     e.preventDefault();
 
     if (!name || name.length < 3 || name.length > 50) {
-      return toast.error("Nama harus 3–50 karakter, bro!");
+      return toast.error("Nama harus 3–50 huruf.");
     }
     if (!/^[A-Za-zÀ-ÖØ-öø-ÿ\s'.-]+$/.test(name)) {
-      return toast.error("Nama hanya boleh huruf dan spasi ya, bro!");
+      return toast.error("Nama hanya boleh huruf dan spasi.");
     }
 
     if (attendance === "Hadir" && !guests) {
-      return toast.error("Pilih jumlah tamu dulu bro!");
+      return toast.error("Pilih jumlah tamu.");
     }
 
     const guestCount = attendance === "Tidak Hadir" ? 0 : parseInt(guests);
@@ -77,6 +77,7 @@ export default function RsvpForm() {
           <option value="">Jumlah Tamu</option> {/* tetap pilih-able */}
           <option value="1">1 orang</option>
           <option value="2">2 orang</option>
+          <option value="3">3 orang</option>
         </select>
 
         <button type="submit" className={styles.button} disabled={loading}>

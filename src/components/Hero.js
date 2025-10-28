@@ -4,7 +4,7 @@ import Countdown from "./Countdown";
 import { FaRegCalendarAlt } from "react-icons/fa";
 
 export default function Hero() {
-  // 🔹 Universal Save Date (Google Calendar link)
+  // Universal Save Date (Google Calendar link)
   const handleSaveDate = () => {
     const title = "Pernikahan Calvin & Jennyfer";
     // 09:00–18:00 WIB (UTC+7) -> 02:00–11:00 UTC
@@ -31,7 +31,7 @@ export default function Hero() {
           <h1 className={styles.title}>Calvin & Jennyfer</h1>
           <p className={styles.subtitle}>Akan melangsungkan pernikahan pada:</p>
 
-          {/*Tanggal fix */}
+          {/* Tanggal fix */}
           <p className={styles.date}>Selasa, 11 November 2025</p>
 
           {/* Countdown */}
@@ -39,7 +39,7 @@ export default function Hero() {
             <Countdown />
           </div>
 
-          {/* 🔹 Universal Save Date Button */}
+          {/* Universal Save Date Button */}
           <button className={styles.button} onClick={handleSaveDate}>
             <FaRegCalendarAlt className={styles.icon} />
             Simpan Tanggal ke Kalender

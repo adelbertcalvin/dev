@@ -74,7 +74,7 @@ export default function WeddingGift() {
 
     // Validasi nama
     if (!senderName) {
-      toast.error("Isi nama pengirim dulu ya bro!");
+      toast.error("Mohon isi nama pengirim.");
       return;
     }
     if (!nameRegex.test(senderName)) {
@@ -91,7 +91,7 @@ export default function WeddingGift() {
     // Validasi nomor WhatsApp (opsional, hanya kalau diisi)
     if (senderWhatsApp) {
       if (!phoneRegex.test(senderWhatsApp)) {
-        toast.error("Nomor WhatsApp hanya boleh angka atau diawali +.");
+        toast.error("Nomor WhatsApp hanya boleh angka 08 atau diawali +62.");
         return;
       }
       const digitsOnly = senderWhatsApp.replace(/\D/g, ""); // ambil hanya angka
@@ -132,7 +132,7 @@ export default function WeddingGift() {
   };
 
   const handleRedirectWhatsApp = () => {
-    const text = `Halo bro, saya ${senderName} mau ngasih lu hadiah ${selectedGift.name} nih. Contoh barangnya ada di link ini kan ya? ${selectedGift.link} dan akan gw kirim ke alamat kamu di ${ALAMAT_TUJUAN}. Kapan bisa gw kirim bro?`;
+    const text = `Hi Calvin, saya ${senderName} mau kasih kamu kado pernikahan ${selectedGift.name} nih. Contoh barangnya ada di link ini kan? ${selectedGift.link}. Kado ini akan saya kirim ke alamat kamu di ${ALAMAT_TUJUAN}. Kapan bisa saya kirim ke kamu?`;
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, "_blank");
     handleCloseModal();
@@ -206,7 +206,7 @@ export default function WeddingGift() {
                 }}
                 className={styles.copyBtn}
               >
-                Salin No. Rekening
+                Salin
               </button>
             </div>
           ))}

@@ -120,11 +120,25 @@
     padding: 2rem 0.75rem;
   }
   .sectionTitle {
-    font-size: 1.25rem;
+    font-size: 1rem;
     margin-top: 0.5rem;
   }
   .introCard {
-    margin-bottom: 1.5rem;
-    padding: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.9rem;
+  }
+  .profileCard {
+    margin-bottom: 1rem;
+    padding: 0.9rem; /* kurangi padding untuk memberi ruang */
+  }
+
+  name {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+  }
+  .detail {
+    font-size: 0.82rem; /* lebih kecil untuk mobile */
+    color: #ccc;
+    line-height: 1.5;
   }
 }
