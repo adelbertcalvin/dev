@@ -18,14 +18,16 @@ const ALAMAT_TUJUAN =
 export default function WeddingGift() {
   const [gifts, setGifts] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const giftsPerPage = 6;
+  const [giftsPerPage, setGiftsPerPage] = useState(() =>
+    typeof window !== "undefined" && window.innerWidth <= 480 ? 4 : 6
+  );
   const [selectedGift, setSelectedGift] = useState(null);
   const [senderName, setSenderName] = useState("");
   const [senderWhatsApp, setSenderWhatsApp] = useState("");
   const [activeTab, setActiveTab] = useState("angpao");
   const [showConfirm, setShowConfirm] = useState(false);
   const [isFading, setIsFading] = useState(false);
-  const [hasVisitedGift, setHasVisitedGift] = useState(false); // 🔹 NEW STATE
+  const [hasVisitedGift, setHasVisitedGift] = useState(false); // NEW STATE
 
   useEffect(() => {
     const fetchGifts = async () => {
@@ -39,6 +41,22 @@ export default function WeddingGift() {
     };
     fetchGifts();
   }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const next = window.innerWidth <= 480 ? 4 : 6;
+      setGiftsPerPage(next);
+    };
+    // init + listen
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    const totalPages = Math.max(1, Math.ceil(gifts.length / giftsPerPage));
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [gifts.length, giftsPerPage, currentPage]);
 
   // FIXED: scroll hanya kalau user sudah interaksi (hasVisitedGift = true)
   useEffect(() => {

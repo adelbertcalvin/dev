@@ -322,8 +322,8 @@
 }
 
 .pageNumber {
-  font-size: 1rem;
-  font-weight: bold;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: #fff;
 }
 
@@ -384,11 +384,15 @@
 
 @media (max-width: 480px) {
   .fixedGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; /* 1 kolom di HP */
+    gap: 1rem;
+    max-width: 420px;
+    margin: 0 auto;
   }
 
   .paginationContainer {
     gap: 0.5rem;
+    padding: 0 8px;
   }
 
   .paginationButton {
@@ -398,6 +402,10 @@
 
   .accountCard {
     padding: 1rem;
+  }
+
+  .image {
+    height: 160px; /* sedikit lebih tinggi agar proporsi lebih baik di mobile */
   }
 }
 
@@ -425,6 +433,8 @@
 
   .fixedGrid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    max-width: 720px;
   }
 
   .accountCard {
