@@ -38,3 +38,10 @@
   opacity: 1;
   transform: scale(1.05);
 }
+
+@media (max-width: 480px) {
+  .logo {
+    width: 44px;
+    height: 44px;
+  }
+}

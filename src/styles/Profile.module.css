@@ -88,12 +88,16 @@
   .profilesGrid {
     flex-direction: column;
     align-items: center;
+    gap: 1rem;
+    padding: 0 0.5rem;
   }
 
   .profileCard {
-    width: 90%; /* nggak full, biar ada breathing space */
-    max-width: 400px; /* batas maksimal */
+    /* width: 90%; nggak full, biar ada breathing space */
+    /* max-width: 400px; batas maksimal */
     margin: 0 auto; /* center align */
+    max-width: 100%;
+    padding: 1.5rem;
   }
 
   .sectionTitle {
@@ -101,11 +105,26 @@
     margin-top: 0.75rem;
     line-height: 1.3;
   }
+
+  .profileSection {
+    padding: 3rem 1.25rem;
+  }
+
+  .introCard {
+    padding: 1.5rem;
+  }
 }
 
 @media (max-width: 480px) {
+  .profileSection {
+    padding: 2rem 0.75rem;
+  }
   .sectionTitle {
-    font-size: 1.25rem; /* lebih kecil lagi untuk hp sangat kecil */
+    font-size: 1.25rem;
     margin-top: 0.5rem;
+  }
+  .introCard {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
   }
 }

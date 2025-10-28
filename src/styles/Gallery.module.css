@@ -37,7 +37,7 @@
   position: relative;
   width: 100%;
   height: 0;
-  padding-bottom: 66.6667%; /* 2:3 ratio (height/width) -> tweak if your images are different */
+  padding-bottom: 100%;
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
@@ -56,6 +56,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
   border-radius: 12px;
   cursor: pointer;
@@ -66,22 +67,22 @@
 /* small phones */
 @media (max-width: 480px) {
   .imageWrapper {
-    padding-bottom: 120%;
-  } /* tall for portrait on phones */
+    padding-bottom: 140%;
+  }
 }
 
 /* small tablets */
 @media (min-width: 481px) and (max-width: 768px) {
   .imageWrapper {
-    padding-bottom: 90%;
-  } /* moderate tall for tablets */
+    padding-bottom: 110%;
+  }
 }
 
 /* default (desktop) keep original */
 @media (min-width: 769px) {
   .imageWrapper {
-    padding-bottom: 66.6667%;
-  } /* original 4:3-ish */
+    padding-bottom: 75%;
+  }
 }
 
 /* navigation arrows default styles are from Swiper,

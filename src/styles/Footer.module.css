@@ -47,7 +47,7 @@
 .coupleName {
   font-family: "Playfair Display", serif;
   font-size: 1.8rem;
-  margin-bottom: 100px;
+  margin-bottom: 60px;
 }
 
 .thankyou {
@@ -79,4 +79,32 @@
   color: #5a2d35;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(229, 183, 105, 0.35);
+}
+
+@media (max-width: 768px) {
+  .coupleName {
+    font-size: 1.4rem;
+    margin-bottom: 40px;
+  }
+  .thankyou {
+    font-size: 0.95rem;
+  }
+  .backToTop {
+    padding: 7px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .coupleName {
+    font-size: 1.05rem;
+    margin-bottom: 24px;
+  }
+  .thankyou {
+    font-size: 0.9rem;
+  }
+  .backToTop {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
 }

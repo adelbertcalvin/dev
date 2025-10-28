@@ -12,3 +12,15 @@
   font-size: 24px;
   cursor: pointer;
 }
+
+/* small screens: smaller & slightly left so it doesn't overlap */
+@media (max-width: 480px) {
+  .musicPlayer {
+    bottom: 14px;
+    right: 14px;
+    transform: scale(0.9);
+  }
+  .musicPlayer button {
+    font-size: 20px;
+  }
+}
