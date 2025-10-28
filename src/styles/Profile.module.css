@@ -132,7 +132,7 @@
     padding: 0.9rem; /* kurangi padding untuk memberi ruang */
   }
 
-  name {
+  .name {
     font-weight: bold;
     margin-bottom: 0.5rem;
   }
