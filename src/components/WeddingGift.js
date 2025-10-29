@@ -264,9 +264,9 @@ export default function WeddingGift() {
                       className={styles.image}
                     />
                     <h3 className={styles.name}>{gift.name}</h3>
-                    <p className={styles.price}>
+                    {/* <p className={styles.price}>
                       Rp {gift.price.toLocaleString()}
-                    </p>
+                    </p> */}
                     <button className={styles.button} disabled={gift.claimed}>
                       {gift.claimed
                         ? `Akan diberikan oleh ${gift.donor || "..."}`
