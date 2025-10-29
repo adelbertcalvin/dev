@@ -41,7 +41,7 @@ export default function WishesForm() {
       return;
     }
 
-    // 🔥 tambahan: validasi isi nama (hanya huruf + spasi + . , - ')
+    // tambahan: validasi isi nama (hanya huruf + spasi + . , - ')
     const nameRegex = /^[\p{L}\s.,'-]+$/u;
     if (!nameRegex.test(name)) {
       toast.error(
@@ -97,7 +97,10 @@ export default function WishesForm() {
     setTimeout(() => {
       setCurrentPage(newPage);
       setAnimating(false);
-      wishListRef.current?.scrollIntoView({ behavior: "smooth" }); // 🔥 ini tambahan
+      wishListRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      }); // ini tambahan
     }, 300); // Sesuaikan dengan durasi animasi di CSS
   };
 
@@ -170,6 +173,8 @@ export default function WishesForm() {
         </button>
       </div>
 
+      <hr className={styles.divider} />
+
       <div
         className={`${styles.wishList} ${
           animating ? styles.wishListAnimating : ""
@@ -210,7 +215,7 @@ export default function WishesForm() {
           className={styles.paginationButton}
           disabled={currentPage === 1}
         >
-          ←
+          {"<"}
         </button>
 
         <span className={styles.pageNumber}>
@@ -222,7 +227,7 @@ export default function WishesForm() {
           className={styles.paginationButton}
           disabled={currentPage === Math.ceil(wishes.length / wishesPerPage)}
         >
-          →
+          {">"}
         </button>
       </div>
     </section>

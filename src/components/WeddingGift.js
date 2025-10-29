@@ -283,7 +283,7 @@ export default function WeddingGift() {
               disabled={currentPage === 1}
               className={styles.paginationButton}
             >
-              ←
+              {"<"}
             </button>
 
             <span className={styles.pageNumber}>
@@ -295,7 +295,7 @@ export default function WeddingGift() {
               disabled={currentPage === Math.ceil(gifts.length / giftsPerPage)}
               className={styles.paginationButton}
             >
-              →
+              {">"}
             </button>
           </div>
         </>
