@@ -39,6 +39,16 @@
   transform: scale(1.05);
 }
 
+.link {
+  color: #d4af7a; /* gold klasik biar nyatu sama tema */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.link:hover {
+  color: #f2c87d;
+}
+
 @media (max-width: 480px) {
   .logo {
     width: 44px;

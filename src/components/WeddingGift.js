@@ -283,12 +283,11 @@ export default function WeddingGift() {
               disabled={currentPage === 1}
               className={styles.paginationButton}
             >
-              ← Sebelumnya
+              ←
             </button>
 
             <span className={styles.pageNumber}>
-              Halaman {currentPage} dari{" "}
-              {Math.ceil(gifts.length / giftsPerPage)}
+              {currentPage} / {Math.ceil(gifts.length / giftsPerPage)}
             </span>
 
             <button
@@ -296,7 +295,7 @@ export default function WeddingGift() {
               disabled={currentPage === Math.ceil(gifts.length / giftsPerPage)}
               className={styles.paginationButton}
             >
-              Selanjutnya →
+              →
             </button>
           </div>
         </>

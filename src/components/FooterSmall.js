@@ -4,12 +4,23 @@ import Image from "next/image";
 
 export default function FooterSmall() {
   const handleLogoClick = () => {
-    window.open("https://www.instagram.com/tuhor.undangan", "_blank"); // ganti link sesuai kebutuhan lo
+    window.open("https://www.instagram.com/tuhor.undangan", "_blank");
   };
 
   return (
     <footer className={styles.footer}>
-      <p className={styles.text}>Powered by @tuhor.undangan</p>
+      <p className={styles.text}>
+        Powered by{" "}
+        <a
+          href="https://www.instagram.com/tuhor.undangan"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.link}
+        >
+          @tuhor.undangan
+        </a>
+      </p>
+
       <div className={styles.logoWrapper}>
         <Image
           src="/images/logo/tuhor-undangan-logo.png"

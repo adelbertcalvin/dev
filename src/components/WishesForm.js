@@ -210,11 +210,11 @@ export default function WishesForm() {
           className={styles.paginationButton}
           disabled={currentPage === 1}
         >
-          ← Sebelumnya
+          ←
         </button>
 
         <span className={styles.pageNumber}>
-          Halaman {currentPage} dari {Math.ceil(wishes.length / wishesPerPage)}
+          {currentPage} / {Math.ceil(wishes.length / wishesPerPage)}
         </span>
 
         <button
@@ -222,7 +222,7 @@ export default function WishesForm() {
           className={styles.paginationButton}
           disabled={currentPage === Math.ceil(wishes.length / wishesPerPage)}
         >
-          Selanjutnya →
+          →
         </button>
       </div>
     </section>
