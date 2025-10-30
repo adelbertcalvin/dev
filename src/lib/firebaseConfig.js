@@ -1,7 +1,11 @@
 // src/lib/firebaseConfig.js
 import { initializeApp, getApps } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
+import {
+  getAuth,
+  setPersistence,
+  browserSessionPersistence,
+} from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -12,11 +16,14 @@ const firebaseConfig = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Inisialisasi app cuma sekali
+// Inisialisasi app (hanya sekali)
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApps()[0];
 
-// Export Firestore dan Auth biar bisa dipakai di komponen lain
-const db = getFirestore(app);
+// Auth setup: session hanya hidup selama tab aktif
 const auth = getAuth(app);
+setPersistence(auth, browserSessionPersistence);
+
+// Firestore
+const db = getFirestore(app);
 
 export { db, auth };

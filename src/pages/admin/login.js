@@ -1,21 +1,23 @@
 // src/pages/admin/login.js
-import { useState , useEffect} from "react";
-import { signInWithEmailAndPassword , onAuthStateChanged} from "firebase/auth";
+import { useState, useEffect } from "react";
+import { signInWithEmailAndPassword, onAuthStateChanged } from "firebase/auth";
 import { useRouter } from "next/router";
-import { auth } from "@/lib/firebaseConfig"; // <--- import auth dari lib
+import { auth } from "@/lib/firebaseConfig";
 
 export default function AdminLogin() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
 
-  // Redirect if already logged in (session exists)
+  // Cek apakah user sudah login
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
-        // user already signed in -> go to dashboard
         router.replace("/admin/dashboard");
+      } else {
+        setAuthChecked(true);
       }
     });
     return () => unsubscribe();
@@ -26,14 +28,15 @@ export default function AdminLogin() {
     setLoading(true);
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      // onAuthStateChanged will handle redirect; optionally force it:
       router.push("/admin/dashboard");
-    } catch (err) {
+    } catch {
       alert("Email atau password salah!");
     } finally {
       setLoading(false);
     }
   };
+
+  if (!authChecked) return null; // hindari flicker pas ngecek auth
 
   return (
     <div
@@ -75,6 +78,7 @@ export default function AdminLogin() {
         />
         <button
           type="submit"
+          disabled={loading}
           style={{
             width: "100%",
             padding: "0.5rem",
@@ -84,7 +88,7 @@ export default function AdminLogin() {
             borderRadius: "4px",
           }}
         >
-          Login
+          {loading ? "Memproses..." : "Login"}
         </button>
       </form>
     </div>

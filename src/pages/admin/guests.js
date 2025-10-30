@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { db } from "@/lib/firebaseConfig";
+import { db, auth } from "@/lib/firebaseConfig";
+import { onAuthStateChanged, signOut } from "firebase/auth";
 import {
   collection,
   addDoc,
@@ -18,9 +19,22 @@ export default function AdminGuests() {
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [search, setSearch] = useState("");
+  const [authChecking, setAuthChecking] = useState(true);
+  const [user, setUser] = useState(null);
 
-  // Ambil data tamu
+  // Proteksi auth (cek login)
   useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
+      setAuthChecking(false);
+      if (!user) router.replace("/admin/login");
+    });
+    return () => unsubscribe();
+  }, [router]);
+
+  // Ambil data tamu (setelah login)
+  useEffect(() => {
+    if (!user) return;
     const fetchGuests = async () => {
       try {
         const snapshot = await getDocs(collection(db, "guests"));
@@ -36,7 +50,7 @@ export default function AdminGuests() {
       }
     };
     fetchGuests();
-  }, []);
+  }, [user]);
 
   // Bikin slug otomatis dari nama
   const generateSlug = (text) =>
@@ -49,13 +63,9 @@ export default function AdminGuests() {
   const normalizePhoneForWa = (phone) => {
     if (!phone) return "";
     let num = phone.replace(/\D/g, "");
-    if (num.startsWith("0")) {
-      num = "62" + num.slice(1);
-    } else if (num.startsWith("8")) {
-      num = "62" + num;
-    } else if (num.startsWith("+")) {
-      num = num.slice(1);
-    }
+    if (num.startsWith("0")) num = "62" + num.slice(1);
+    else if (num.startsWith("8")) num = "62" + num;
+    else if (num.startsWith("+")) num = num.slice(1);
     return num;
   };
 
@@ -103,13 +113,13 @@ export default function AdminGuests() {
     alert("Link berhasil disalin: " + url);
   };
 
+  // Kirim WA
   const handleSendWhatsApp = (guest) => {
     const number = guest.whatsapp || "";
     if (!number) return alert("Nomor WhatsApp belum disetel untuk tamu ini.");
     const waNum = normalizePhoneForWa(number);
     const inviteUrl = `${window.location.origin}/?to=${guest.slug}`;
 
-    // Sesuaikan teks di bawah sesuai kebutuhan
     const text = `Kepada Ysh.
 ${guest.name}
 
@@ -122,13 +132,20 @@ ${inviteUrl}
 
 Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu pada acara pernikahan kami.
 
-Mohon maaf perihal undangan hanya di bagikan melalui pesan ini.
+Mohon maaf perihal undangan hanya dibagikan melalui pesan ini.
 
 Terima kasih banyak atas perhatiannya.`;
 
     const encoded = encodeURIComponent(text);
     window.open(`https://wa.me/${waNum}?text=${encoded}`, "_blank");
   };
+
+  const handleLogout = async () => {
+    await signOut(auth);
+    router.replace("/admin/login");
+  };
+
+  if (authChecking) return <p>Memeriksa sesi...</p>;
 
   return (
     <div className={styles.container}>
@@ -146,7 +163,7 @@ Terima kasih banyak atas perhatiannya.`;
               Daftar Tamu
             </li>
             <li onClick={() => router.push("/")}>Lihat Undangan</li>
-            <li onClick={() => router.push("/admin/login")}>Logout</li>
+            <li onClick={handleLogout}>Logout</li>
           </ul>
         </nav>
       </aside>
@@ -201,20 +218,17 @@ Terima kasih banyak atas perhatiannya.`;
               </thead>
               <tbody>
                 {guests
-                  // filter sesuai keyword
                   .filter(
                     (guest) =>
                       guest.name.toLowerCase().includes(search) ||
                       guest.slug.toLowerCase().includes(search)
                   )
-                  // sort: prioritas nama/slug yang diawali keyword
                   .sort((a, b) => {
                     if (!search) return 0;
                     const nameA = a.name.toLowerCase();
                     const nameB = b.name.toLowerCase();
                     const slugA = a.slug.toLowerCase();
                     const slugB = b.slug.toLowerCase();
-
                     const aStarts =
                       nameA.startsWith(search) || slugA.startsWith(search)
                         ? 1
@@ -223,7 +237,6 @@ Terima kasih banyak atas perhatiannya.`;
                       nameB.startsWith(search) || slugB.startsWith(search)
                         ? 1
                         : 0;
-
                     if (aStarts !== bStarts) return bStarts - aStarts;
                     return nameA.length - nameB.length;
                   })
