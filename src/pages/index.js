@@ -110,7 +110,7 @@ export default function Home() {
       </Head>
 
       {/* Background Music */}
-      <audio id="bgm" loop preload="auto" src="/isy-wedding-version.mp3" />
+      <audio id="bgm" loop preload="auto" src="/music.mp3" />
 
       <div style={{ position: "relative", overflow: "hidden" }}>
         {/* Cover */}

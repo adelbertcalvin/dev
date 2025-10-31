@@ -5,7 +5,7 @@ import { useRef, useEffect, useState } from "react";
 
 const locations = [
   {
-    title: "Peneguhan",
+    title: "Pemberkatan Pernikahan",
     subtitle: "Gereja Katolik Paroki Gembala Yang Baik",
     time: "Pukul 09.00 - Selesai",
     address:
