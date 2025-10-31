@@ -21,7 +21,7 @@ export default function FooterSmall() {
         </a>
       </p>
 
-      <div className={styles.logoWrapper}>
+      {/* <div className={styles.logoWrapper}>
         <Image
           src="/images/logo/tuhor-undangan-logo.png"
           alt="Tuhor Undangan Logo"
@@ -31,7 +31,7 @@ export default function FooterSmall() {
           priority
           onClick={handleLogoClick}
         />
-      </div>
+      </div> */}
     </footer>
   );
 }

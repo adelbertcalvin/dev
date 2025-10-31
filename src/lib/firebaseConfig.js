@@ -26,4 +26,4 @@ setPersistence(auth, browserSessionPersistence);
 // Firestore
 const db = getFirestore(app);
 
-export { db, auth };
+export { app, db, auth };
