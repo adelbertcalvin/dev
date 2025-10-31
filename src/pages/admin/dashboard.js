@@ -2,31 +2,46 @@ import React, { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/router";
 import styles from "./AdminDashboard.module.css";
 import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
-import { db } from "@/lib/firebaseConfig";
+import { app, db } from "@/lib/firebaseConfig";
+import { getAuth, onAuthStateChanged, signOut } from "firebase/auth";
 
-/**
- * Admin dashboard
- * - fetches collection "rsvp" (ubah nama koleksi bila perlu)
- * - search by name/email/phone (tolerant fields)
- * - filter attendance
- */
+const auth = getAuth(app);
 
 export default function AdminDashboard() {
   const router = useRouter();
   const [rsvps, setRsvps] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  // auth state
+  const [user, setUser] = useState(null);
+  const [authChecking, setAuthChecking] = useState(true);
+
+  // UI state
   const [searchTerm, setSearchTerm] = useState("");
   const [filterAttendance, setFilterAttendance] = useState("all");
 
+  // Auth guard: redirect to /admin/login when not logged in
   useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (u) => {
+      setUser(u);
+      setAuthChecking(false);
+      if (!u) {
+        router.replace("/admin/login");
+      }
+    });
+    return () => unsub();
+  }, [router]);
+
+  // Fetch RSVP data only when authenticated
+  useEffect(() => {
+    if (!user) return;
     let mounted = true;
     const fetchRsvps = async () => {
       try {
-        const colName = "rsvp"; // <-- change if your collection has different name
+        const colName = "rsvp"; // ubah bila koleksi berbeda
         const snap = await getDocs(collection(db, colName));
         const data = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         if (!mounted) return;
-        console.log("DEBUG: fetched rsvps", data);
         setRsvps(data);
       } catch (err) {
         console.error("Gagal ambil RSVP:", err);
@@ -38,16 +53,25 @@ export default function AdminDashboard() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [user]);
 
   const handleDelete = async (id) => {
     if (!confirm("Yakin mau hapus data ini?")) return;
     try {
-      await deleteDoc(doc(db, "rsvp", id)); // update "rsvp" if needed
+      await deleteDoc(doc(db, "rsvp", id));
       setRsvps((prev) => prev.filter((r) => r.id !== id));
     } catch (err) {
       console.error("Gagal hapus data:", err);
       alert("Gagal menghapus data. Cek console.");
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.replace("/admin/login");
+    } catch (err) {
+      console.error("Logout error", err);
     }
   };
 
@@ -75,10 +99,12 @@ export default function AdminDashboard() {
     });
   }, [rsvps, searchTerm, filterAttendance]);
 
+  if (authChecking) return <p>Memeriksa sesi...</p>;
+
   return (
     <div className={styles.container}>
       <aside className={styles.sidebar}>
-        <h2 className={styles.logo}>🎉 Admin</h2>
+        <h2 className={styles.logo}>Admin</h2>
         <nav>
           <ul>
             <li
@@ -98,6 +124,7 @@ export default function AdminDashboard() {
               Daftar Tamu
             </li>
             <li onClick={() => router.push("/")}>Lihat Undangan</li>
+            <li onClick={handleLogout}>Logout</li>
           </ul>
         </nav>
       </aside>
