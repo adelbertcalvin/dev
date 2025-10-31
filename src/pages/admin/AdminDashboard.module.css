@@ -50,6 +50,37 @@
 
 .header {
   margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.headerControls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.searchInput {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e6ef;
+  min-width: 220px;
+  outline: none;
+  font-size: 14px;
+  background: #fff;
+  color: #333;
+}
+
+.filterSelect {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e6e6ef;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
 }
 
 .header h1 {
@@ -130,4 +161,15 @@
 
 .deleteBtn:hover {
   background: #d62828;
+}
+
+/* responsive: kecilkan input pada layar sempit */
+@media (max-width: 720px) {
+  .searchInput {
+    min-width: 140px;
+    font-size: 13px;
+  }
+  .filterSelect {
+    font-size: 13px;
+  }
 }

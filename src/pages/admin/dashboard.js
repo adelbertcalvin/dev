@@ -1,61 +1,54 @@
-// src/pages/admin/dashboard.js
-import { useEffect, useState } from "react";
-import { db, auth } from "@/lib/firebaseConfig";
-import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
+import React, { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/router";
 import styles from "./AdminDashboard.module.css";
-import { onAuthStateChanged, signOut } from "firebase/auth";
+import { collection, getDocs, deleteDoc, doc } from "firebase/firestore";
+import { db } from "@/lib/firebaseConfig";
+
+/**
+ * Admin dashboard
+ * - fetches collection "rsvp" (ubah nama koleksi bila perlu)
+ * - search by name/email/phone (tolerant fields)
+ * - filter attendance
+ */
 
 export default function AdminDashboard() {
   const router = useRouter();
   const [rsvps, setRsvps] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [user, setUser] = useState(null);
-  const [authChecking, setAuthChecking] = useState(true);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filterAttendance, setFilterAttendance] = useState("all");
 
-  // Cek login
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (u) => {
-      setUser(u);
-      setAuthChecking(false);
-      if (!u) router.replace("/admin/login");
-    });
-    return () => unsubscribe();
-  }, [router]);
-
-  // Ambil data RSVP
-  useEffect(() => {
-    if (!user) return;
+    let mounted = true;
     const fetchRsvps = async () => {
       try {
-        const snapshot = await getDocs(collection(db, "rsvp"));
-        const data = snapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-        }));
+        const colName = "rsvp"; // <-- change if your collection has different name
+        const snap = await getDocs(collection(db, colName));
+        const data = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (!mounted) return;
+        console.log("DEBUG: fetched rsvps", data);
         setRsvps(data);
       } catch (err) {
         console.error("Gagal ambil RSVP:", err);
       } finally {
-        setLoading(false);
+        if (mounted) setLoading(false);
       }
     };
     fetchRsvps();
-  }, [user]);
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const handleDelete = async (id) => {
     if (!confirm("Yakin mau hapus data ini?")) return;
     try {
-      await deleteDoc(doc(db, "rsvp", id));
+      await deleteDoc(doc(db, "rsvp", id)); // update "rsvp" if needed
       setRsvps((prev) => prev.filter((r) => r.id !== id));
     } catch (err) {
       console.error("Gagal hapus data:", err);
+      alert("Gagal menghapus data. Cek console.");
     }
-  };
-
-  const handleLogout = async () => {
-    await signOut(auth);
-    router.replace("/admin/login");
   };
 
   const total = rsvps.length;
@@ -63,11 +56,24 @@ export default function AdminDashboard() {
   const tidakHadir = rsvps.filter((r) => r.attendance === "Tidak Hadir").length;
   const totalTamu = rsvps.reduce((sum, r) => {
     if (r.attendance !== "Hadir") return sum;
-    const n = Number(r.guests) || 0;
+    const n = Number(r.guests ?? 0) || 0;
     return sum + n;
   }, 0);
 
-  if (authChecking) return <p>Memeriksa sesi...</p>;
+  const filteredRsvps = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
+    return rsvps.filter((r) => {
+      if (filterAttendance !== "all" && r.attendance !== filterAttendance)
+        return false;
+      if (!q) return true;
+      const name = String(r.name ?? r.nama ?? r.fullName ?? "").toLowerCase();
+      const email = String(r.email ?? r.mail ?? "").toLowerCase();
+      const phone = String(
+        r.phone ?? r.phoneNumber ?? r.hp ?? ""
+      ).toLowerCase();
+      return name.includes(q) || email.includes(q) || phone.includes(q);
+    });
+  }, [rsvps, searchTerm, filterAttendance]);
 
   return (
     <div className={styles.container}>
@@ -92,7 +98,6 @@ export default function AdminDashboard() {
               Daftar Tamu
             </li>
             <li onClick={() => router.push("/")}>Lihat Undangan</li>
-            <li onClick={handleLogout}>Logout</li>
           </ul>
         </nav>
       </aside>
@@ -100,6 +105,25 @@ export default function AdminDashboard() {
       <main className={styles.main}>
         <header className={styles.header}>
           <h1>Dashboard RSVP</h1>
+
+          <div className={styles.headerControls}>
+            <input
+              type="search"
+              placeholder="Cari nama / email / telepon..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className={styles.searchInput}
+            />
+            <select
+              value={filterAttendance}
+              onChange={(e) => setFilterAttendance(e.target.value)}
+              className={styles.filterSelect}
+            >
+              <option value="all">Semua</option>
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+            </select>
+          </div>
         </header>
 
         <div className={styles.stats}>
@@ -123,8 +147,8 @@ export default function AdminDashboard() {
 
         {loading ? (
           <p>Loading data...</p>
-        ) : rsvps.length === 0 ? (
-          <p>Belum ada RSVP masuk.</p>
+        ) : filteredRsvps.length === 0 ? (
+          <p>Tidak ada data yang cocok.</p>
         ) : (
           <div className={styles.card}>
             <table className={styles.table}>
@@ -137,11 +161,11 @@ export default function AdminDashboard() {
                 </tr>
               </thead>
               <tbody>
-                {rsvps.map((rsvp) => (
+                {filteredRsvps.map((rsvp) => (
                   <tr key={rsvp.id}>
-                    <td>{rsvp.name}</td>
-                    <td>{rsvp.guests}</td>
-                    <td>{rsvp.attendance}</td>
+                    <td>{rsvp.name ?? rsvp.nama ?? rsvp.fullName ?? "-"}</td>
+                    <td>{rsvp.guests ?? "-"}</td>
+                    <td>{rsvp.attendance ?? "-"}</td>
                     <td>
                       <button
                         onClick={() => handleDelete(rsvp.id)}
