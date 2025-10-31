@@ -29,7 +29,9 @@ export default function Hero() {
       <div className={styles.overlay}>
         <div className={styles.content}>
           <h1 className={styles.title}>Calvin & Jennyfer</h1>
-          <p className={styles.subtitle}>Akan melangsungkan pernikahan pada:</p>
+          <p className={styles.subtitle}>
+            Akan melangsungkan pemberkatan pernikahan pada:
+          </p>
 
           {/* Tanggal fix */}
           <p className={styles.date}>Selasa, 11 November 2025</p>
