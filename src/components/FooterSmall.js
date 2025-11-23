@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export default function FooterSmall() {
   const handleLogoClick = () => {
-    window.open("https://www.instagram.com/tuhor.undangan", "_blank");
+    window.open("https://www.instagram.com/tuhorundangan", "_blank");
   };
 
   return (
@@ -12,12 +12,12 @@ export default function FooterSmall() {
       <p className={styles.text}>
         Powered by{" "}
         <a
-          href="https://www.instagram.com/tuhor.undangan"
+          href="https://www.instagram.com/tuhorundangan"
           target="_blank"
           rel="noopener noreferrer"
           className={styles.link}
         >
-          @tuhor.undangan
+          @tuhorundangan
         </a>
       </p>
 
